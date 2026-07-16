@@ -4,6 +4,7 @@ import br.com.coop.votacao.controller.request.AbrirSessaoRequest;
 import br.com.coop.votacao.controller.request.CriarPautaRequest;
 import br.com.coop.votacao.controller.request.RegistrarVotoRequest;
 import br.com.coop.votacao.controller.response.PautaResponse;
+import br.com.coop.votacao.controller.response.ResultadoResponse;
 import br.com.coop.votacao.controller.response.SessaoResponse;
 import br.com.coop.votacao.controller.response.VotoResponse;
 import br.com.coop.votacao.service.PautaService;
@@ -56,5 +57,10 @@ public class PautaController {
                                               @Valid @RequestBody RegistrarVotoRequest request) {
         VotoResponse response = VotoResponse.from(votoService.registrar(id, request));
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/{id}/resultado")
+    public ResultadoResponse resultado(@PathVariable Long id) {
+        return votoService.contabilizar(id);
     }
 }

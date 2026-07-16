@@ -15,7 +15,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "sessao_votacao")
 public class SessaoVotacao {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -58,5 +57,4 @@ public class SessaoVotacao {
     public boolean isAberta(LocalDateTime agora) {
         return !agora.isBefore(this.dataAbertura) && agora.isBefore(this.dataFechamento);
     }
-
 }

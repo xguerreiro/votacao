@@ -2,8 +2,11 @@ package br.com.coop.votacao.service;
 
 import br.com.coop.votacao.controller.exception.RegraNegocioException;
 import br.com.coop.votacao.controller.request.RegistrarVotoRequest;
+import br.com.coop.votacao.controller.response.ResultadoResponse;
 import br.com.coop.votacao.entity.SessaoVotacao;
 import br.com.coop.votacao.entity.Voto;
+import br.com.coop.votacao.enums.StatusSessaoEnum;
+import br.com.coop.votacao.model.ApuracaoVotosModel;
 import br.com.coop.votacao.repository.VotoRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,5 +44,22 @@ public class VotoService {
         Voto voto = votoRepository.save(new Voto(sessao.getPauta(), request.cpfAssociado(), request.opcao()));
         LOGGER.info("Voto registrado: pautaId= {}, opcao= {} ", pautaId, request.opcao());
         return voto;
+    }
+
+    public ResultadoResponse contabilizar(Long pautaId) {
+        SessaoVotacao sessao = sessaoService.buscarPorPauta(pautaId);
+        boolean aberta = sessao.isAberta(LocalDateTime.now());
+
+        ApuracaoVotosModel apuracao = ApuracaoVotosModel.de(votoRepository.contarPorOpcao(pautaId));
+
+        return new ResultadoResponse(
+                pautaId,
+                sessao.getPauta().getTitulo(),
+                aberta ? StatusSessaoEnum.ABERTA.toString() : StatusSessaoEnum.ENCERRADA.toString(),
+                apuracao.sim(),
+                apuracao.nao(),
+                apuracao.total(),
+                apuracao.resultado(aberta).toString()
+        );
     }
 }
