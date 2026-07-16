@@ -24,7 +24,7 @@ public class PautaController {
     public ResponseEntity<PautaResponse> criarPauta(@Valid @RequestBody CriarPautaRequest request,
                                                     UriComponentsBuilder uriBuilder) {
         PautaResponse response = PautaResponse.from(pautaService.criar(request));
-        URI location = uriBuilder.path("/api/v1/pautas/{id}").buildAndExpand(response.id()).toUri();
+        URI location = uriBuilder.path("/v1/pautas/{id}").buildAndExpand(response.id()).toUri();
         return ResponseEntity.created(location).body(response);
     }
 }
