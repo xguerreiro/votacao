@@ -1,4 +1,4 @@
-package br.com.coop.votacao.controller.request;
+package br.com.coop.votacao.controller.response;
 
 import br.com.coop.votacao.entity.Pauta;
 

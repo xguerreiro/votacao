@@ -1,13 +1,11 @@
 package br.com.coop.votacao.controller;
 
 import br.com.coop.votacao.controller.request.CriarPautaRequest;
-import br.com.coop.votacao.controller.request.PautaResponse;
+import br.com.coop.votacao.controller.response.PautaResponse;
 import br.com.coop.votacao.service.PautaService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
@@ -26,5 +24,10 @@ public class PautaController {
         PautaResponse response = PautaResponse.from(pautaService.criar(request));
         URI location = uriBuilder.path("/v1/pautas/{id}").buildAndExpand(response.id()).toUri();
         return ResponseEntity.created(location).body(response);
+    }
+
+    @GetMapping("/{id}")
+    public PautaResponse buscarPauta(@PathVariable Long id) {
+        return PautaResponse.from(pautaService.buscarPorId(id));
     }
 }

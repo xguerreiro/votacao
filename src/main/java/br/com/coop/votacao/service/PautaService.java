@@ -1,5 +1,6 @@
 package br.com.coop.votacao.service;
 
+import br.com.coop.votacao.controller.exception.RecursoNaoEncontradoException;
 import br.com.coop.votacao.controller.request.CriarPautaRequest;
 import br.com.coop.votacao.entity.Pauta;
 import br.com.coop.votacao.repository.PautaRepository;
@@ -27,4 +28,8 @@ public class PautaService {
         return pauta;
     }
 
+    public Pauta buscarPorId(Long id) {
+        return pautaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Pauta não encontrada: id= " + id));
+    }
 }
