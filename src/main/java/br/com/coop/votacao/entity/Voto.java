@@ -29,4 +29,31 @@ public class Voto {
 
     public Voto() {
     }
+
+    public Voto(Pauta pauta, String associadoId, OpcaoVotoEnum opcao) {
+        this.pauta = pauta;
+        this.associadoId = associadoId;
+        this.opcao = opcao;
+        this.dataRegistroVoto = LocalDateTime.now();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Pauta getPauta() {
+        return pauta;
+    }
+
+    public String getAssociadoId() {
+        return associadoId;
+    }
+
+    public OpcaoVotoEnum getOpcao() {
+        return opcao;
+    }
+
+    public LocalDateTime getDataRegistroVoto() {
+        return dataRegistroVoto;
+    }
 }

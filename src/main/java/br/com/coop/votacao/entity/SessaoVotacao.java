@@ -32,4 +32,31 @@ public class SessaoVotacao {
 
     public SessaoVotacao() {
     }
+
+    public SessaoVotacao(Pauta pauta, LocalDateTime dataAbertura, long duracaoMinutos) {
+        this.pauta = pauta;
+        this.dataAbertura = dataAbertura;
+        this.dataFechamento = this.dataAbertura.plusMinutes(duracaoMinutos);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Pauta getPauta() {
+        return pauta;
+    }
+
+    public LocalDateTime getDataAbertura() {
+        return dataAbertura;
+    }
+
+    public LocalDateTime getDataFechamento() {
+        return dataFechamento;
+    }
+
+    public boolean isAberta(LocalDateTime agora) {
+        return !agora.isBefore(this.dataAbertura) && agora.isBefore(this.dataFechamento);
+    }
+
 }

@@ -4,7 +4,6 @@ import br.com.coop.votacao.controller.exception.RecursoNaoEncontradoException;
 import br.com.coop.votacao.controller.request.CriarPautaRequest;
 import br.com.coop.votacao.entity.Pauta;
 import br.com.coop.votacao.repository.PautaRepository;
-import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;

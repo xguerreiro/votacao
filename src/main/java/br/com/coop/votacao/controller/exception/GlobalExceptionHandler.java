@@ -14,7 +14,13 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
+    @ExceptionHandler(RegraNegocioException.class)
+    public ResponseEntity<ErroResponse> handleRegraNegocio(RegraNegocioException ex) {
+        return build(HttpStatus.UNPROCESSABLE_CONTENT, ex.getMessage());
+    }
+
     private ResponseEntity<ErroResponse> build(HttpStatus status, String msg) {
         return ResponseEntity.status(status).body(ErroResponse.of(status, msg));
     }
+
 }
