@@ -111,3 +111,26 @@ Todos os erros retornam JSON no formato:
 - **Testes unitários com Mockito** para regras de negócio + **integração `@SpringBootTest`+MockMvc** com H2 em memória para o fluxo ponta a ponta. Cobrem os cenários felizes e todos os principais erros (404, 422, 400).
 - **Constraints de banco** em produção incluiria UK para controles de sessão e voto.
 
+## Teste de Performance (não implementado)
+
+Por restrição de tempo o teste não foi implementado, mas eu utilizaria o framework k6 https://k6.io, nele é possível escrever cenários com javaScript e conseguimos plugar facilmente em CI.
+
+Como eu faria? 
+Simularia uma assembléia real onde os votos não chegam de uma vez, mas com crescimento gradual, um pico e queda na linha do tempo.
+Na linha do tempo subiria até 100 usuários virtuais em 30seg, iria a 500 por 1 min (pico) e reduziria a zero em 30seg.
+
+Definiria thesholds como critério de sucesso
+- p95 abaixo de 200ms.
+- taxa de erro abaixo de 1%
+
+Implementação
+- Cada iteração enviaria um `POST /api/v1/pautas/{id}/votos` com voto
+  aleatório (SIM/NAO);
+- Cada requisição geraria um CPF aleatório para não colidir com votos anteriores.
+  Respostas 422 (colisão ocasional de CPF) seriam tratadas como válidas, já que representam a regra de negócio funcionando;
+
+**Execução prevista:**
+````
+  docker compose up -d
+  k6 run --env PAUTA_ID=1 performance/votacao-load-test.js
+````
