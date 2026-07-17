@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: votacao-db
+    environment:
+      POSTGRES_DB: votacao
+      POSTGRES_USER: votacao
+      POSTGRES_PASSWORD: votacao
+    ports:
+      - "5432:5432"
+    volumes:
+      - votacao-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U votacao -d votacao"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    container_name: votacao-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: votacao
+      DB_USER: votacao
+      DB_PASSWORD: votacao
+      # Bônus 1 - integração user-info desligada por padrão (serviço original fora do ar).
+      # Para habilitar: mude para "true" e ajuste a URL se necessário.
+      APP_USER_INFO_ENABLED: "false"
+      APP_USER_INFO_URL: "https://user-info.herokuapp.com"
+    ports:
+      - "8080:8080"
+
+volumes:
+  votacao-db-data:

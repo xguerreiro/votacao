@@ -1,6 +1,7 @@
 package br.com.coop.votacao.service;
 
-import br.com.coop.votacao.controller.exception.RegraNegocioException;
+import br.com.coop.votacao.client.UserClient;
+import br.com.coop.votacao.exception.RegraNegocioException;
 import br.com.coop.votacao.controller.request.RegistrarVotoRequest;
 import br.com.coop.votacao.controller.response.ResultadoResponse;
 import br.com.coop.votacao.entity.SessaoVotacao;
@@ -22,11 +23,14 @@ public class VotoService {
 
     private final VotoRepository votoRepository;
     private final SessaoService sessaoService;
+    private final UserClient userInfoClient;
 
     public VotoService(VotoRepository votoRepository,
-                       SessaoService sessaoService) {
+                       SessaoService sessaoService,
+                       UserClient userInfoClient) {
         this.votoRepository = votoRepository;
         this.sessaoService = sessaoService;
+        this.userInfoClient = userInfoClient;
     }
 
     @Transactional
@@ -40,6 +44,7 @@ public class VotoService {
         if (votoRepository.existsByPautaIdAndAssociadoId(pautaId, request.cpfAssociado())) {
             throw new RegraNegocioException("Associado já votou nesta pauta");
         }
+        userInfoClient.validarPodeVotar(request.cpfAssociado());
 
         Voto voto = votoRepository.save(new Voto(sessao.getPauta(), request.cpfAssociado(), request.opcao()));
         LOGGER.info("Voto registrado: pautaId= {}, opcao= {} ", pautaId, request.opcao());

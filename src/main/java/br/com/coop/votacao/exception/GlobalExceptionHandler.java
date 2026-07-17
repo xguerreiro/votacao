@@ -1,4 +1,4 @@
-package br.com.coop.votacao.controller.exception;
+package br.com.coop.votacao.exception;
 
 import br.com.coop.votacao.controller.response.ErroResponse;
 import org.springframework.http.HttpStatus;
