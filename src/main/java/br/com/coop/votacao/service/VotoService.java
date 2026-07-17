@@ -51,6 +51,7 @@ public class VotoService {
         return voto;
     }
 
+    @Transactional(readOnly = true)
     public ResultadoResponse contabilizar(Long pautaId) {
         SessaoVotacao sessao = sessaoService.buscarPorPauta(pautaId);
         boolean aberta = sessao.isAberta(LocalDateTime.now());

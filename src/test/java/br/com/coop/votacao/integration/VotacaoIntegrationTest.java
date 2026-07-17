@@ -32,7 +32,7 @@ class VotacaoIntegrationTest {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     private long criarPauta(String titulo) throws Exception {
-        MvcResult result = mockMvc.perform(post("/v1/pautas")
+        MvcResult result = mockMvc.perform(post("/api/v1/pautas")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"titulo\":\"" + titulo + "\",\"descricao\":\"desc\"}"))
                 .andExpect(status().isCreated())
@@ -43,7 +43,7 @@ class VotacaoIntegrationTest {
     }
 
     private void abrirSessao(long pautaId, Long duracaoMinutos) throws Exception {
-        var request = post("/v1/pautas/" + pautaId + "/sessao");
+        var request = post("/api/v1/pautas/" + pautaId + "/sessao");
         if (duracaoMinutos != null) {
             request = request.contentType(MediaType.APPLICATION_JSON)
                     .content("{\"duracaoMinutos\":" + duracaoMinutos + "}");
@@ -60,23 +60,23 @@ class VotacaoIntegrationTest {
         long pautaId = criarPauta("Aprovar novo estatuto");
         abrirSessao(pautaId, 10L);
 
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"cpfAssociado\":\"11111111111\",\"opcao\":\"SIM\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.opcao").value("SIM"));
 
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"cpfAssociado\":\"22222222222\",\"opcao\":\"NAO\"}"))
                 .andExpect(status().isCreated());
 
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"cpfAssociado\":\"33333333333\",\"opcao\":\"SIM\"}"))
                 .andExpect(status().isCreated());
 
-        mockMvc.perform(get("/v1/pautas/" + pautaId + "/resultado"))
+        mockMvc.perform(get("/api/v1/pautas/" + pautaId + "/resultado"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.votosSim").value(2))
                 .andExpect(jsonPath("$.votosNao").value(1))
@@ -87,17 +87,17 @@ class VotacaoIntegrationTest {
 
     @Test
     @DisplayName("Mesmo associado não pode votar duas vezes na mesma pauta (422)")
-    void votoDuplicadoRetorna409() throws Exception {
+    void votoDuplicadoRetorna422() throws Exception {
         long pautaId = criarPauta("Pauta voto duplicado");
         abrirSessao(pautaId, 10L);
 
         String voto = "{\"cpfAssociado\":\"44444444444\",\"opcao\":\"SIM\"}";
 
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON).content(voto))
                 .andExpect(status().isCreated());
 
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON).content(voto))
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.mensagem").value("Associado já votou nesta pauta"));
@@ -108,7 +108,7 @@ class VotacaoIntegrationTest {
     void votoSemSessaoRetorna404() throws Exception {
         long pautaId = criarPauta("Pauta sem sessão");
 
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"cpfAssociado\":\"55555555555\",\"opcao\":\"SIM\"}"))
                 .andExpect(status().isNotFound());
@@ -116,21 +116,21 @@ class VotacaoIntegrationTest {
 
     @Test
     @DisplayName("Abrir sessão duas vezes para a mesma pauta retorna 422")
-    void sessaoDuplicadaRetorna409() throws Exception {
+    void sessaoDuplicadaRetorna422() throws Exception {
         long pautaId = criarPauta("Pauta sessão duplicada");
         abrirSessao(pautaId, 5L);
 
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/sessao"))
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/sessao"))
                 .andExpect(status().isUnprocessableContent());
     }
 
     @Test
     @DisplayName("Pauta inexistente retorna 404")
     void pautaInexistenteRetorna404() throws Exception {
-        mockMvc.perform(get("/v1/pautas/999999"))
+        mockMvc.perform(get("/api/v1/pautas/999999"))
                 .andExpect(status().isNotFound());
 
-        mockMvc.perform(post("/v1/pautas/999999/sessao"))
+        mockMvc.perform(post("/api/v1/pautas/999999/sessao"))
                 .andExpect(status().isNotFound());
     }
 
@@ -138,7 +138,7 @@ class VotacaoIntegrationTest {
     @DisplayName("Payloads inválidos retornam 400 com detalhes de validação")
     void payloadInvalidoRetorna400() throws Exception {
         // título em branco
-        mockMvc.perform(post("/v1/pautas")
+        mockMvc.perform(post("/api/v1/pautas")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"titulo\":\"\"}"))
                 .andExpect(status().isBadRequest());
@@ -146,13 +146,13 @@ class VotacaoIntegrationTest {
         // CPF fora do formato
         long pautaId = criarPauta("Pauta validação");
         abrirSessao(pautaId, 5L);
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"cpfAssociado\":\"abc\",\"opcao\":\"SIM\"}"))
                 .andExpect(status().isBadRequest());
 
         // opção de voto inexistente (enum inválido -> JSON não legível)
-        mockMvc.perform(post("/v1/pautas/" + pautaId + "/votos")
+        mockMvc.perform(post("/api/v1/pautas/" + pautaId + "/votos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"cpfAssociado\":\"66666666666\",\"opcao\":\"TALVEZ\"}"))
                 .andExpect(status().isBadRequest());
