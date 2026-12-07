@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07T12:09:59Z",
+  "updated_by": "user",
+  "id": "FEATURE-001",
+  "title": "HF-00 — Identidade e autorização (fundação)",
+  "status": "TASKING",
+  "level": 5,
+  "risk": "critical",
+  "current_stage": "tasking",
+  "transitions": [
+    {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:47Z"},
+    {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:48Z"},
+    {"from": "CLASSIFIED", "to": "PLANNING", "at": "2026-12-07T11:45:49Z"},
+    {"from": "PLANNING", "to": "WAITING_HUMAN_CHECKPOINT", "at": "2026-12-07T11:59:12Z"},
+    {"from": "WAITING_HUMAN_CHECKPOINT", "to": "TASKING", "at": "2026-12-07T12:09:59Z"}
+  ],
+  "usage_log": [],
+  "assumptions": [
+    "Auth é entrega-fundação separada: HF-03/01/02 apenas exigem um principal autenticado com papel e aplicam autorização; o mecanismo de login mora aqui. Impacto se falsa: a divisão das quatro entregas muda e autorização passa a ser transversal a cada uma.",
+    "Papéis mínimos: administrador, gestor, associado. Impacto se falsa: o modelo de autorização de HF-01/02/03 precisa ser redesenhado.",
+    "Schema novo via migração explícita (Flyway), não ddl-auto=update; ambiente greenfield sem dados de produção a migrar. Impacto se falsa: rollout/rollback muda e exige migração de dados existentes."
+  ],
+  "open_questions": [],
+  "diff_budget": {"expected_files_per_task": null, "exceeded": false, "justification": null},
+  "planning": {
+    "clarification_done": true,
+    "has_contract_change": true,
+    "contract_check_done": true,
+    "gate1_approved": true,
+    "spec_review_done": true,
+    "design_doc_done": true,
+    "delivery_map_done": true,
+    "pr_strategy_done": true,
+    "risk_review_done": true,
+    "is_operational": true,
+    "rollback_plan_done": true
+  },
+  "human_checkpoints": {
+    "CHK-001": {
+      "title": "Gate 1 — escopo e contrato da auth (HF-00)",
+      "gate": "1",
+      "obrigatorio": true,
+      "status": "approved",
+      "decision": "A — aprovar como está",
+      "decision_quote": "eu aprovo como está",
+      "decision_ref": "https://github.com/xguerreiro/votacao/pull/2"
+    },
+    "CHK-002": {
+      "title": "Gate 2 — decisão técnica da auth (HF-00)",
+      "gate": "2",
+      "obrigatorio": true,
+      "status": "approved",
+      "decision": "A — aprovar como está",
+      "decision_quote": "aprovar",
+      "decision_ref": "https://github.com/xguerreiro/votacao/pull/2"
+    }
+  },
+  "artifacts": {
+    "context_discovery": "done",
+    "classification": "done",
+    "clarification": "done",
+    "contract_check": "done",
+    "spec": "done",
+    "task_slicing": "pending",
+    "spec_review": "done",
+    "design_doc": "done",
+    "delivery_map": "done",
+    "pr_strategy": "done",
+    "risk_review": "done",
+    "rollback_plan": "done",
+    "cross_delivery_dependencies": "done"
+  },
+  "tasks": {},
+  "prs": {},
+  "verification_baseline": {"command": null, "captured_at": null, "failing_tests": []},
+  "regressions_detected": [],
+  "cross_delivery_dependencies": {"depends_on": [], "conflicts_with": []},
+  "risks": [
+    {"id": "RISK-001", "description": "chave de assinatura do JWT vaza"},
+    {"id": "RISK-002", "description": "papel rebaixado vale até o token expirar (A-14)"},
+    {"id": "RISK-003", "description": "custódia local de senha / LGPD (A-13)"},
+    {"id": "RISK-004", "description": "força bruta no login (A-07)"}
+  ],
+  "rollback_required": true,
+  "rollback_validated": false,
+  "follow_ups": {},
+  "artifact_retention": {
+    "strategy": "pending",
+    "closeout_summary_path": null,
+    "audit_record_path": null,
+    "transient_artifacts_removed": false,
+    "durable_knowledge_updated": []
+  },
+  "decisions": [],
+  "final_status": null,
+  "next_action": "Fatiar as tasks (TASK-001..004) com arquivos permitidos em lista fechada e requirements apontando os REQ, criar os task cards, e capturar o verification_baseline (mvn test) antes da primeira task."
+}
