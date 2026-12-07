@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T11:45:47Z",
+  "updated_at": "2026-12-07T11:52:52Z",
   "updated_by": "user",
   "id": "FEATURE-001",
   "title": "HF-00 — Identidade e autorização (fundação)",
@@ -26,7 +26,7 @@
     "has_contract_change": true,
     "contract_check_done": false,
     "gate1_approved": false,
-    "spec_review_done": false,
+    "spec_review_done": true,
     "design_doc_done": false,
     "delivery_map_done": false,
     "pr_strategy_done": false,
@@ -40,9 +40,9 @@
     "classification": "done",
     "clarification": "done",
     "contract_check": "pending",
-    "spec": "pending",
+    "spec": "done",
     "task_slicing": "pending",
-    "spec_review": "pending",
+    "spec_review": "done",
     "design_doc": "pending",
     "delivery_map": "pending",
     "pr_strategy": "pending",
@@ -68,5 +68,5 @@
   },
   "decisions": [],
   "final_status": null,
-  "next_action": "Planejamento Level 5: aplicar spec-review-lens (lente adversarial) antes do Gate 1."
+  "next_action": "Decidir no Gate 1 as premissas de mecanismo surgidas na lente (A-01, A-02, A-10, A-11, A-12, A-04); então refinar a spec, fazer o contract-check e abrir o checkpoint CHK-001."
 }
