@@ -1,17 +1,18 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T11:52:52Z",
+  "updated_at": "2026-12-07T11:59:12Z",
   "updated_by": "user",
   "id": "FEATURE-001",
   "title": "HF-00 — Identidade e autorização (fundação)",
-  "status": "PLANNING",
+  "status": "WAITING_HUMAN_CHECKPOINT",
   "level": 5,
   "risk": "critical",
-  "current_stage": "planning",
+  "current_stage": "waiting_human_checkpoint",
   "transitions": [
     {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:47Z"},
     {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:48Z"},
-    {"from": "CLASSIFIED", "to": "PLANNING", "at": "2026-12-07T11:45:49Z"}
+    {"from": "CLASSIFIED", "to": "PLANNING", "at": "2026-12-07T11:45:49Z"},
+    {"from": "PLANNING", "to": "WAITING_HUMAN_CHECKPOINT", "at": "2026-12-07T11:59:12Z"}
   ],
   "usage_log": [],
   "assumptions": [
@@ -24,7 +25,7 @@
   "planning": {
     "clarification_done": true,
     "has_contract_change": true,
-    "contract_check_done": false,
+    "contract_check_done": true,
     "gate1_approved": false,
     "spec_review_done": true,
     "design_doc_done": false,
@@ -34,12 +35,22 @@
     "is_operational": false,
     "rollback_plan_done": false
   },
-  "human_checkpoints": {},
+  "human_checkpoints": {
+    "CHK-001": {
+      "title": "Gate 1 — escopo e contrato da auth (HF-00)",
+      "gate": "1",
+      "obrigatorio": true,
+      "status": "pending",
+      "decision": null,
+      "decision_quote": null,
+      "decision_ref": null
+    }
+  },
   "artifacts": {
     "context_discovery": "done",
     "classification": "done",
     "clarification": "done",
-    "contract_check": "pending",
+    "contract_check": "done",
     "spec": "done",
     "task_slicing": "pending",
     "spec_review": "done",
@@ -68,5 +79,5 @@
   },
   "decisions": [],
   "final_status": null,
-  "next_action": "Decidir no Gate 1 as premissas de mecanismo surgidas na lente (A-01, A-02, A-10, A-11, A-12, A-04); então refinar a spec, fazer o contract-check e abrir o checkpoint CHK-001."
+  "next_action": "Aguardar aprovação humana do Gate 1 (CHK-001). Aprovado, registrar a citação literal + âncora e seguir para design, mapa, estratégia de PR, rollback e risk-review (antes do Gate 2)."
 }

@@ -34,3 +34,15 @@
 ## O que NÃO foi atacado (limites declarados)
 - Viabilidade de implementação (escolha de biblioteca JWT, configuração do Spring Security) — é pergunta do design, não da spec.
 - Se existe um IdP corporativo de fato — informação que não está no repositório nem na spec; depende do contexto da cooperativa (vira pergunta de Gate 1, A-11).
+
+## 2ª passada — após refino do Gate 1 (defaults aprovados na conversa)
+
+Decisões de mecanismo registradas; spec revisada. Situação de cada achado:
+
+- **Resolvidos pela decisão:** A-01 (JWT stateless definido, REQ-005), A-02 (papéis acumuláveis, REQ-002), A-11 (base local), A-12 (ponte CPF opcional).
+- **Reparados na spec:** A-03 (REQ-004 agora cita componente de contexto injetável), A-04 (REQ-101 fixa bcrypt), A-05 (REQ-007 logout/denylist), A-06 (REQ-008 seed do 1º admin), A-08 (REQ-003 ganhou caso positivo), A-09 (REQ-006 fixa 401/403, nunca 500).
+- **Risco aceito e declarado:** A-10/A-14 — propagação de papel no próximo token; revogação imediata só via logout/denylist. Premissa registrada na spec.
+- **Movido para follow-up (fora de escopo):** A-07 (força bruta).
+- **Consequência de 2ª ordem remanescente, insumo do Gate 1:** A-13 — o sistema passa a custodiar senhas (LGPD). Não some com a decisão; fica explícito para quem aprova o Gate 1.
+
+Nenhum achado novo surgiu na 2ª passada sobre a spec revisada.
