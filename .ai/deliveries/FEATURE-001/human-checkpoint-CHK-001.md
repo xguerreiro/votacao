@@ -27,9 +27,22 @@ Aprovar o escopo e o contrato da HF-00: introduzir autenticação por JWT statel
 
 ## Decisão registrada
 
-- Resultado: pending
-- Data: —
-- Quem decidiu: —
+- Resultado: approved
+- Data: 2026-12-07T12:04:06Z
+- Quem decidiu: user (xguerreiro)
+- Opção escolhida: A — aprovar como está
+
+## Citação literal
+
+> As palavras de quem aprovou, COPIADAS.
+
+```text
+eu aprovo como está
+```
+
+## Âncora externa
+
+- Referência: https://github.com/xguerreiro/votacao/pull/2 — PR do planejamento; aprovador deve registrar review "Approve" para âncora verificável por terceiro.
 
 ## Limites desta evidência
 

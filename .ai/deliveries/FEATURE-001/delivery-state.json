@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T11:59:12Z",
+  "updated_at": "2026-12-07T12:04:06Z",
   "updated_by": "user",
   "id": "FEATURE-001",
   "title": "HF-00 — Identidade e autorização (fundação)",
@@ -26,7 +26,7 @@
     "clarification_done": true,
     "has_contract_change": true,
     "contract_check_done": true,
-    "gate1_approved": false,
+    "gate1_approved": true,
     "spec_review_done": true,
     "design_doc_done": false,
     "delivery_map_done": false,
@@ -40,10 +40,10 @@
       "title": "Gate 1 — escopo e contrato da auth (HF-00)",
       "gate": "1",
       "obrigatorio": true,
-      "status": "pending",
-      "decision": null,
-      "decision_quote": null,
-      "decision_ref": null
+      "status": "approved",
+      "decision": "A — aprovar como está",
+      "decision_quote": "eu aprovo como está",
+      "decision_ref": "https://github.com/xguerreiro/votacao/pull/2"
     }
   },
   "artifacts": {
@@ -79,5 +79,5 @@
   },
   "decisions": [],
   "final_status": null,
-  "next_action": "Aguardar aprovação humana do Gate 1 (CHK-001). Aprovado, registrar a citação literal + âncora e seguir para design, mapa, estratégia de PR, rollback e risk-review (antes do Gate 2)."
+  "next_action": "Gate 1 aprovado. Produzir os artefatos de planejamento L5 (design doc, mapa da entrega, estratégia de PR, plano de rollback, risk-review) e abrir o Gate 2 (CHK-002); só então a entrega sai da sala de espera para TASKING."
 }
