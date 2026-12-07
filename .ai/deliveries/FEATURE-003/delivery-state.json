@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07T11:45:52Z",
+  "updated_by": "user",
+  "id": "FEATURE-003",
+  "title": "HF-01 — Encerramento e publicação oficial da votação",
+  "status": "CLASSIFIED",
+  "level": 5,
+  "risk": "high",
+  "current_stage": "classified",
+  "transitions": [
+    {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:52Z"},
+    {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:53Z"}
+  ],
+  "usage_log": [],
+  "assumptions": [
+    "SessaoVotacao ganha status explícito (AGENDADA/ABERTA/ENCERRADA/PUBLICADA) + campos de auditoria (encerradoPor/encerradoEm/publicadoPor/publicadoEm), substituindo o encerramento implícito pelo relógio em entity/SessaoVotacao.java. Impacto se falsa: muda contrato, schema e a regra de janela de votação existente.",
+    "Encerramento é idempotente e só ocorre uma vez (claim); entidade transita ENCERRADA->PUBLICADA sem ficar presa. Impacto se falsa: risco operacional de duplo-encerramento ou estado intermediário preso.",
+    "Resultado publicado é imutável e auditado; gestor autenticado exigido (via FEATURE-001). Impacto se falsa: nível/risco e modelo de autorização mudam.",
+    "Schema novo via migração explícita (Flyway), ambiente greenfield. Impacto se falsa: rollout/rollback exige migração de dados de produção."
+  ],
+  "open_questions": [],
+  "diff_budget": {"expected_files_per_task": null, "exceeded": false, "justification": null},
+  "planning": {
+    "clarification_done": true,
+    "has_contract_change": true,
+    "contract_check_done": false,
+    "gate1_approved": false,
+    "spec_review_done": false,
+    "design_doc_done": false,
+    "delivery_map_done": false,
+    "pr_strategy_done": false,
+    "risk_review_done": false,
+    "is_operational": true,
+    "rollback_plan_done": false
+  },
+  "human_checkpoints": {},
+  "artifacts": {
+    "context_discovery": "done",
+    "classification": "done",
+    "clarification": "done",
+    "contract_check": "pending",
+    "spec": "pending",
+    "task_slicing": "pending",
+    "spec_review": "pending",
+    "design_doc": "pending",
+    "delivery_map": "pending",
+    "pr_strategy": "pending",
+    "risk_review": "pending",
+    "rollback_plan": "pending",
+    "cross_delivery_dependencies": "done"
+  },
+  "tasks": {},
+  "prs": {},
+  "verification_baseline": {"command": null, "captured_at": null, "failing_tests": []},
+  "regressions_detected": [],
+  "cross_delivery_dependencies": {
+    "depends_on": [
+      {"delivery": "FEATURE-001", "reason": "exige gestor autenticado e identidade para a auditoria de quem encerrou/publicou"}
+    ],
+    "conflicts_with": [
+      {"delivery": "FEATURE-002", "reason": "ambas devem alterar service/VotoService.java; esta entrega é dona da mudança em enums/StatusSessaoEnum.java e entity/SessaoVotacao.java"}
+    ]
+  },
+  "risks": [],
+  "rollback_required": true,
+  "rollback_validated": false,
+  "follow_ups": {},
+  "artifact_retention": {
+    "strategy": "pending",
+    "closeout_summary_path": null,
+    "audit_record_path": null,
+    "transient_artifacts_removed": false,
+    "durable_knowledge_updated": []
+  },
+  "decisions": [],
+  "final_status": null,
+  "next_action": "Bloqueada para planejamento detalhado até o contrato de auth da FEATURE-001 (Gate 1) ser aprovado."
+}

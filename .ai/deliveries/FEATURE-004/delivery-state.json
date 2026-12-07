@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07T11:45:54Z",
+  "updated_by": "user",
+  "id": "FEATURE-004",
+  "title": "HF-02 — Painel do gestor",
+  "status": "CLASSIFIED",
+  "level": 4,
+  "risk": "medium",
+  "current_stage": "classified",
+  "transitions": [
+    {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:54Z"},
+    {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:55Z"}
+  ],
+  "usage_log": [],
+  "assumptions": [
+    "Painel é majoritariamente leitura/agregação com escopo de autorização por gestor (via FEATURE-001); a ação 'Publicar resultado' apenas aciona a capacidade da FEATURE-003, que é a dona. Impacto se falsa: a entrega passa a dona da publicação e sobe para Level 5.",
+    "Consome assembleias/associados/pautas da FEATURE-002 e status/resultado da FEATURE-003 já existentes. Impacto se falsa: o painel não tem dados para exibir e as dependências mudam a ordem de merge.",
+    "Paginação e filtros sobre leitura, sem exposição de PII em massa. Impacto se falsa: risco de dado sensível sobe o nível."
+  ],
+  "open_questions": [],
+  "diff_budget": {"expected_files_per_task": null, "exceeded": false, "justification": null},
+  "planning": {
+    "clarification_done": true,
+    "has_contract_change": true,
+    "contract_check_done": false,
+    "gate1_approved": false,
+    "spec_review_done": false,
+    "design_doc_done": false,
+    "delivery_map_done": false,
+    "pr_strategy_done": false,
+    "risk_review_done": false,
+    "is_operational": false,
+    "rollback_plan_done": false
+  },
+  "human_checkpoints": {},
+  "artifacts": {
+    "context_discovery": "done",
+    "classification": "done",
+    "clarification": "done",
+    "contract_check": "pending",
+    "spec": "pending",
+    "task_slicing": "pending",
+    "spec_review": "pending",
+    "design_doc": "pending",
+    "delivery_map": "pending",
+    "pr_strategy": "pending",
+    "risk_review": "not_required",
+    "rollback_plan": "not_required",
+    "cross_delivery_dependencies": "done"
+  },
+  "tasks": {},
+  "prs": {},
+  "verification_baseline": {"command": null, "captured_at": null, "failing_tests": []},
+  "regressions_detected": [],
+  "cross_delivery_dependencies": {
+    "depends_on": [
+      {"delivery": "FEATURE-001", "reason": "exige gestor autenticado e escopo de assembleias autorizadas"},
+      {"delivery": "FEATURE-002", "reason": "consome assembleias, associados e pautas cadastrados"},
+      {"delivery": "FEATURE-003", "reason": "aciona a publicação e lê status PUBLICADA/resultado oficial"}
+    ],
+    "conflicts_with": []
+  },
+  "risks": [],
+  "rollback_required": false,
+  "rollback_validated": false,
+  "follow_ups": {},
+  "artifact_retention": {
+    "strategy": "pending",
+    "closeout_summary_path": null,
+    "audit_record_path": null,
+    "transient_artifacts_removed": false,
+    "durable_knowledge_updated": []
+  },
+  "decisions": [],
+  "final_status": null,
+  "next_action": "Bloqueada para planejamento detalhado até FEATURE-001 (Gate 1), FEATURE-002 e FEATURE-003 estarem planejadas/mergeadas."
+}

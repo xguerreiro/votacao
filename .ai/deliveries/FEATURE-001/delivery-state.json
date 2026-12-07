@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07T11:45:47Z",
+  "updated_by": "user",
+  "id": "FEATURE-001",
+  "title": "HF-00 — Identidade e autorização (fundação)",
+  "status": "PLANNING",
+  "level": 5,
+  "risk": "critical",
+  "current_stage": "planning",
+  "transitions": [
+    {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:47Z"},
+    {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:48Z"},
+    {"from": "CLASSIFIED", "to": "PLANNING", "at": "2026-12-07T11:45:49Z"}
+  ],
+  "usage_log": [],
+  "assumptions": [
+    "Auth é entrega-fundação separada: HF-03/01/02 apenas exigem um principal autenticado com papel e aplicam autorização; o mecanismo de login mora aqui. Impacto se falsa: a divisão das quatro entregas muda e autorização passa a ser transversal a cada uma.",
+    "Papéis mínimos: administrador, gestor, associado. Impacto se falsa: o modelo de autorização de HF-01/02/03 precisa ser redesenhado.",
+    "Schema novo via migração explícita (Flyway), não ddl-auto=update; ambiente greenfield sem dados de produção a migrar. Impacto se falsa: rollout/rollback muda e exige migração de dados existentes."
+  ],
+  "open_questions": [],
+  "diff_budget": {"expected_files_per_task": null, "exceeded": false, "justification": null},
+  "planning": {
+    "clarification_done": true,
+    "has_contract_change": true,
+    "contract_check_done": false,
+    "gate1_approved": false,
+    "spec_review_done": false,
+    "design_doc_done": false,
+    "delivery_map_done": false,
+    "pr_strategy_done": false,
+    "risk_review_done": false,
+    "is_operational": false,
+    "rollback_plan_done": false
+  },
+  "human_checkpoints": {},
+  "artifacts": {
+    "context_discovery": "done",
+    "classification": "done",
+    "clarification": "done",
+    "contract_check": "pending",
+    "spec": "pending",
+    "task_slicing": "pending",
+    "spec_review": "pending",
+    "design_doc": "pending",
+    "delivery_map": "pending",
+    "pr_strategy": "pending",
+    "risk_review": "pending",
+    "rollback_plan": "not_required",
+    "cross_delivery_dependencies": "done"
+  },
+  "tasks": {},
+  "prs": {},
+  "verification_baseline": {"command": null, "captured_at": null, "failing_tests": []},
+  "regressions_detected": [],
+  "cross_delivery_dependencies": {"depends_on": [], "conflicts_with": []},
+  "risks": [],
+  "rollback_required": false,
+  "rollback_validated": false,
+  "follow_ups": {},
+  "artifact_retention": {
+    "strategy": "pending",
+    "closeout_summary_path": null,
+    "audit_record_path": null,
+    "transient_artifacts_removed": false,
+    "durable_knowledge_updated": []
+  },
+  "decisions": [],
+  "final_status": null,
+  "next_action": "Planejamento Level 5: aplicar spec-review-lens (lente adversarial) antes do Gate 1."
+}

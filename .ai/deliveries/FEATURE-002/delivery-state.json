@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07T11:45:50Z",
+  "updated_by": "user",
+  "id": "FEATURE-002",
+  "title": "HF-03 — Cadastro de assembleias e associados",
+  "status": "CLASSIFIED",
+  "level": 5,
+  "risk": "high",
+  "current_stage": "classified",
+  "transitions": [
+    {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:50Z"},
+    {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:51Z"}
+  ],
+  "usage_log": [],
+  "assumptions": [
+    "Base local de Associado passa a ser a fonte de verdade da elegibilidade (ATIVO/INATIVO); UserClient externo vira secundário/desligável; Voto.associadoId continua CPF string, sem migração retroativa para FK, preservando histórico. Impacto se falsa: muda contrato de voto, schema e a regra de elegibilidade.",
+    "Pauta ganha FK obrigatória para Assembleia; linhas existentes migradas. Impacto se falsa: contrato e schema de Pauta mudam de forma não aditiva.",
+    "PII (CPF, e-mail, nome) classificada como dado sensível; administrador autenticado exigido (via FEATURE-001). Impacto se falsa: nível/risco e modelo de autorização mudam.",
+    "Schema novo via migração explícita (Flyway), ambiente greenfield. Impacto se falsa: rollout/rollback exige migração de dados de produção.",
+    "Importação em lote valida duplicados/inválidos de forma idempotente. Impacto se falsa: risco de duplicidade de associados em produção."
+  ],
+  "open_questions": [],
+  "diff_budget": {"expected_files_per_task": null, "exceeded": false, "justification": null},
+  "planning": {
+    "clarification_done": true,
+    "has_contract_change": true,
+    "contract_check_done": false,
+    "gate1_approved": false,
+    "spec_review_done": false,
+    "design_doc_done": false,
+    "delivery_map_done": false,
+    "pr_strategy_done": false,
+    "risk_review_done": false,
+    "is_operational": true,
+    "rollback_plan_done": false
+  },
+  "human_checkpoints": {},
+  "artifacts": {
+    "context_discovery": "done",
+    "classification": "done",
+    "clarification": "done",
+    "contract_check": "pending",
+    "spec": "pending",
+    "task_slicing": "pending",
+    "spec_review": "pending",
+    "design_doc": "pending",
+    "delivery_map": "pending",
+    "pr_strategy": "pending",
+    "risk_review": "pending",
+    "rollback_plan": "pending",
+    "cross_delivery_dependencies": "done"
+  },
+  "tasks": {},
+  "prs": {},
+  "verification_baseline": {"command": null, "captured_at": null, "failing_tests": []},
+  "regressions_detected": [],
+  "cross_delivery_dependencies": {
+    "depends_on": [
+      {"delivery": "FEATURE-001", "reason": "exige principal autenticado com papel administrador"}
+    ],
+    "conflicts_with": [
+      {"delivery": "FEATURE-003", "reason": "ambas devem alterar service/VotoService.java (elegibilidade e bloqueio pós-encerramento)"}
+    ]
+  },
+  "risks": [],
+  "rollback_required": true,
+  "rollback_validated": false,
+  "follow_ups": {},
+  "artifact_retention": {
+    "strategy": "pending",
+    "closeout_summary_path": null,
+    "audit_record_path": null,
+    "transient_artifacts_removed": false,
+    "durable_knowledge_updated": []
+  },
+  "decisions": [],
+  "final_status": null,
+  "next_action": "Bloqueada para planejamento detalhado até o contrato de auth da FEATURE-001 (Gate 1) ser aprovado."
+}
