@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T12:04:06Z",
+  "updated_at": "2026-12-07T12:08:25Z",
   "updated_by": "user",
   "id": "FEATURE-001",
   "title": "HF-00 — Identidade e autorização (fundação)",
@@ -28,12 +28,12 @@
     "contract_check_done": true,
     "gate1_approved": true,
     "spec_review_done": true,
-    "design_doc_done": false,
-    "delivery_map_done": false,
-    "pr_strategy_done": false,
-    "risk_review_done": false,
-    "is_operational": false,
-    "rollback_plan_done": false
+    "design_doc_done": true,
+    "delivery_map_done": true,
+    "pr_strategy_done": true,
+    "risk_review_done": true,
+    "is_operational": true,
+    "rollback_plan_done": true
   },
   "human_checkpoints": {
     "CHK-001": {
@@ -44,6 +44,15 @@
       "decision": "A — aprovar como está",
       "decision_quote": "eu aprovo como está",
       "decision_ref": "https://github.com/xguerreiro/votacao/pull/2"
+    },
+    "CHK-002": {
+      "title": "Gate 2 — decisão técnica da auth (HF-00)",
+      "gate": "2",
+      "obrigatorio": true,
+      "status": "pending",
+      "decision": null,
+      "decision_quote": null,
+      "decision_ref": null
     }
   },
   "artifacts": {
@@ -54,11 +63,11 @@
     "spec": "done",
     "task_slicing": "pending",
     "spec_review": "done",
-    "design_doc": "pending",
-    "delivery_map": "pending",
-    "pr_strategy": "pending",
-    "risk_review": "pending",
-    "rollback_plan": "not_required",
+    "design_doc": "done",
+    "delivery_map": "done",
+    "pr_strategy": "done",
+    "risk_review": "done",
+    "rollback_plan": "done",
     "cross_delivery_dependencies": "done"
   },
   "tasks": {},
@@ -66,8 +75,13 @@
   "verification_baseline": {"command": null, "captured_at": null, "failing_tests": []},
   "regressions_detected": [],
   "cross_delivery_dependencies": {"depends_on": [], "conflicts_with": []},
-  "risks": [],
-  "rollback_required": false,
+  "risks": [
+    {"id": "RISK-001", "description": "chave de assinatura do JWT vaza"},
+    {"id": "RISK-002", "description": "papel rebaixado vale até o token expirar (A-14)"},
+    {"id": "RISK-003", "description": "custódia local de senha / LGPD (A-13)"},
+    {"id": "RISK-004", "description": "força bruta no login (A-07)"}
+  ],
+  "rollback_required": true,
   "rollback_validated": false,
   "follow_ups": {},
   "artifact_retention": {
@@ -79,5 +93,5 @@
   },
   "decisions": [],
   "final_status": null,
-  "next_action": "Gate 1 aprovado. Produzir os artefatos de planejamento L5 (design doc, mapa da entrega, estratégia de PR, plano de rollback, risk-review) e abrir o Gate 2 (CHK-002); só então a entrega sai da sala de espera para TASKING."
+  "next_action": "Aguardar aprovação humana do Gate 2 (CHK-002). Aprovado e ancorado, a entrega sai da sala de espera para TASKING: fatiamento das TASK-001..004 e captura do baseline antes da primeira task."
 }
