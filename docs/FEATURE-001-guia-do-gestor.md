@@ -45,6 +45,7 @@ Todos vivem em `.ai/deliveries/FEATURE-001/`.
 | `rollback-plan.md` | Plano de volta atrás | E se der errado em produção? | Obrigatório em Level 5: diz como desligar/reverter e o que não volta |
 | `risk-review.md` | Revisão de segurança com veredito | Qual a superfície de ataque, e pode seguir? | Avalia autorização, dado sensível e abuso **antes** do código; emite um veredito que pode **bloquear** |
 | `human-checkpoint-CHK-002.md` | Registro do **Gate 2** (decisão técnica) | "A estratégia técnica é aceitável?" | Segunda aprovação humana registrada, também com citação literal e âncora |
+| `task-card-TASK-00N.md` (×5) | O contrato de escopo de cada tarefa de implementação | O que cada tarefa toca, e como se verifica que ficou pronta? | Quebra a feature em pedaços pequenos e revisáveis, com arquivos permitidos fechados — ainda **sem código** |
 
 ## 4. Os dois portões humanos (o coração da governança)
 
@@ -71,17 +72,36 @@ realmente aconteceu, e não foi o próprio agente dizendo que foi aprovado.
   incidente.
 - **Nada de surpresa:** a mudança que quebra compatibilidade está isolada e declarada.
 
-## 6. Onde estamos e o que vem a seguir
+## 6. O fatiamento — as 5 tarefas (ainda sem código)
 
-- **Status atual:** planejamento **concluído e aprovado** (Gates 1 e 2). A entrega está em
-  `TASKING` — pronta para ser fatiada em tarefas e implementada.
-- **Próximo passo:** quebrar em tarefas pequenas (com arquivos permitidos declarados),
-  capturar uma linha-base dos testes e **só então** implementar, uma tarefa por vez, cada uma
-  verificada contra essa linha-base.
+A feature foi quebrada em **cinco tarefas pequenas**, cada uma com um card que declara seus
+**arquivos permitidos** (lista fechada), seus critérios de aceite testáveis e seu comando de
+verificação. A ordem é imposta por dependências; nenhuma linha de código foi escrita.
+
+| Tarefa | O que faz | Depende de |
+|---|---|---|
+| TASK-001 | schema de identidade + seed do 1º administrador | — |
+| TASK-002 | modelo e repositório de usuário (senha em bcrypt, papéis) | TASK-001 |
+| TASK-003 | autenticação: emite e valida JWT + login (endpoints ainda abertos) | TASK-002 |
+| TASK-004 | **ativa o corte de acesso**: autorização por papel + ajuste dos testes | TASK-003 |
+| TASK-005 | logout + revogação de token (denylist) | TASK-004 |
+
+As tarefas 001–003 formam o **PR-001** (infra+login, não quebra nada); as 004–005 formam o
+**PR-002**, onde o *breaking* fica concentrado e revisável junto com os testes.
+
+## 7. Onde estamos e o que vem a seguir
+
+- **Status atual:** planejamento **concluído e aprovado** (Gates 1 e 2) e **fatiado**. A
+  entrega está em `READY_FOR_IMPLEMENTATION`, com a TASK-001 pronta para começar.
+- **Linha-base dos testes capturada:** `mvn test` com 22 testes, todos passando — é o ponto
+  de referência para detectar qualquer regressão durante a implementação.
+- **Próximo passo:** implementar, **uma tarefa por vez**, cada uma restrita aos seus arquivos
+  permitidos e verificada contra a linha-base. A implementação é uma decisão explícita
+  — o agente não começa a codar sozinho.
 - **Follow-up registrado:** proteção contra força bruta no login (rate limit) foi aceita como
   pendência obrigatória **antes de ir a produção**.
 
-## 7. Nota sobre as outras três histórias
+## 8. Nota sobre as outras três histórias
 
 Esta é a **primeira** de quatro entregas. As outras três — cadastro de assembleias/associados
 (HF-03), encerramento e publicação (HF-01) e painel do gestor (HF-02) — já estão

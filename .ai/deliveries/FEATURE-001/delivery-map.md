@@ -4,8 +4,8 @@
 
 | Fase | Entrega observável | Tasks | Depende de |
 |---|---|---|---|
-| F1 — Fundação de segurança | login emite JWT; base de usuário (bcrypt) + seed admin; filtro valida token (endpoints ainda permitAll) | TASK-001, TASK-002 | nenhuma |
-| F2 — Autorização e revogação | endpoints exigem papel (401/403); logout/denylist; `UsuarioAutenticado` nos services; testes ajustados | TASK-003, TASK-004 | F1 |
+| F1 — Fundação de segurança | schema+seed admin; base de usuário (bcrypt); login emite JWT e o filtro valida token (endpoints ainda permitAll) | TASK-001, TASK-002, TASK-003 | nenhuma |
+| F2 — Autorização e revogação | endpoints exigem papel (401/403); logout/denylist; testes ajustados | TASK-004, TASK-005 | F1 |
 
 ## Checkpoints
 

@@ -1,19 +1,20 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T12:09:59Z",
+  "updated_at": "2026-12-07T12:24:54Z",
   "updated_by": "user",
   "id": "FEATURE-001",
   "title": "HF-00 — Identidade e autorização (fundação)",
-  "status": "TASKING",
+  "status": "READY_FOR_IMPLEMENTATION",
   "level": 5,
   "risk": "critical",
-  "current_stage": "tasking",
+  "current_stage": "ready_for_implementation",
   "transitions": [
     {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:47Z"},
     {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:48Z"},
     {"from": "CLASSIFIED", "to": "PLANNING", "at": "2026-12-07T11:45:49Z"},
     {"from": "PLANNING", "to": "WAITING_HUMAN_CHECKPOINT", "at": "2026-12-07T11:59:12Z"},
-    {"from": "WAITING_HUMAN_CHECKPOINT", "to": "TASKING", "at": "2026-12-07T12:09:59Z"}
+    {"from": "WAITING_HUMAN_CHECKPOINT", "to": "TASKING", "at": "2026-12-07T12:09:59Z"},
+    {"from": "TASKING", "to": "READY_FOR_IMPLEMENTATION", "at": "2026-12-07T12:24:54Z"}
   ],
   "usage_log": [],
   "assumptions": [
@@ -62,7 +63,7 @@
     "clarification": "done",
     "contract_check": "done",
     "spec": "done",
-    "task_slicing": "pending",
+    "task_slicing": "done",
     "spec_review": "done",
     "design_doc": "done",
     "delivery_map": "done",
@@ -71,9 +72,75 @@
     "rollback_plan": "done",
     "cross_delivery_dependencies": "done"
   },
-  "tasks": {},
+  "tasks": {
+    "TASK-001": {
+      "title": "schema de identidade e seed do primeiro administrador",
+      "status": "ready",
+      "blocked_by": [],
+      "definition_of_ready": "done",
+      "requirements": ["REQ-008"],
+      "diff_budget_expected_files": 5,
+      "diff_budget_exceeded": false,
+      "incidental_findings": [],
+      "pr": null,
+      "contains_breaking_change": false,
+      "task_issue": null
+    },
+    "TASK-002": {
+      "title": "modelo e repositório de usuário com papéis",
+      "status": "blocked",
+      "blocked_by": ["TASK-001"],
+      "definition_of_ready": "done",
+      "requirements": ["REQ-002", "REQ-101"],
+      "diff_budget_expected_files": 4,
+      "diff_budget_exceeded": false,
+      "incidental_findings": [],
+      "pr": null,
+      "contains_breaking_change": false,
+      "task_issue": null
+    },
+    "TASK-003": {
+      "title": "autenticação: emissão e validação de JWT + login",
+      "status": "blocked",
+      "blocked_by": ["TASK-002"],
+      "definition_of_ready": "done",
+      "requirements": ["REQ-004", "REQ-005", "REQ-006"],
+      "diff_budget_expected_files": 5,
+      "diff_budget_exceeded": false,
+      "incidental_findings": [],
+      "pr": null,
+      "contains_breaking_change": false,
+      "task_issue": null
+    },
+    "TASK-004": {
+      "title": "autorização por papel nos endpoints (ativa o breaking)",
+      "status": "blocked",
+      "blocked_by": ["TASK-003"],
+      "definition_of_ready": "done",
+      "requirements": ["REQ-001", "REQ-003"],
+      "diff_budget_expected_files": 3,
+      "diff_budget_exceeded": false,
+      "incidental_findings": [],
+      "pr": null,
+      "contains_breaking_change": true,
+      "task_issue": null
+    },
+    "TASK-005": {
+      "title": "logout e denylist de revogação de token",
+      "status": "blocked",
+      "blocked_by": ["TASK-004"],
+      "definition_of_ready": "done",
+      "requirements": ["REQ-007"],
+      "diff_budget_expected_files": 5,
+      "diff_budget_exceeded": false,
+      "incidental_findings": [],
+      "pr": null,
+      "contains_breaking_change": false,
+      "task_issue": null
+    }
+  },
   "prs": {},
-  "verification_baseline": {"command": null, "captured_at": null, "failing_tests": []},
+  "verification_baseline": {"command": "mvn test", "captured_at": "2026-12-07T12:20:05Z", "failing_tests": []},
   "regressions_detected": [],
   "cross_delivery_dependencies": {"depends_on": [], "conflicts_with": []},
   "risks": [
@@ -94,5 +161,5 @@
   },
   "decisions": [],
   "final_status": null,
-  "next_action": "Fatiar as tasks (TASK-001..004) com arquivos permitidos em lista fechada e requirements apontando os REQ, criar os task cards, e capturar o verification_baseline (mvn test) antes da primeira task."
+  "next_action": "Implementar TASK-001 (sem bloqueios) em passada separada e autorizada: aplicar scoped-implementation nos arquivos permitidos do card, verificar com o comando do card e comparar com o verification_baseline."
 }

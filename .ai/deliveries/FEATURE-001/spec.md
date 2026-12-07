@@ -84,12 +84,12 @@ não tem autenticação nem autorização alguma (sem Spring Security no `pom.xm
 
 | REQ | Task | Critério |
 |---|---|---|
-| REQ-001 | TASK-001 | requisição sem JWT recebe 401 |
-| REQ-002 | TASK-001 | principal traz papéis acumuláveis do conjunto |
-| REQ-003 | TASK-001 | papel insuficiente recebe 403 e suficiente é permitido |
-| REQ-004 | TASK-001 | service obtém principal por componente injetável |
-| REQ-005 | TASK-001 | credenciais válidas emitem JWT assinado com papéis |
-| REQ-006 | TASK-001 | credencial inválida/adulterada é negada 401/403 sem vazar fator |
-| REQ-007 | TASK-001 | JWT de usuário deslogado cai na denylist e recebe 401 |
+| REQ-001 | TASK-004 | requisição sem JWT recebe 401 |
+| REQ-002 | TASK-002 | principal traz papéis acumuláveis do conjunto |
+| REQ-003 | TASK-004 | papel insuficiente recebe 403 e suficiente é permitido |
+| REQ-004 | TASK-003 | service obtém principal por componente injetável |
+| REQ-005 | TASK-003 | credenciais válidas emitem JWT assinado com papéis |
+| REQ-006 | TASK-003 | credencial inválida/adulterada é negada sem vazar fator |
+| REQ-007 | TASK-005 | JWT de usuário deslogado cai na denylist e recebe 401 |
 | REQ-008 | TASK-001 | seed cria o primeiro ADMINISTRADOR, sem criação anônima |
-| REQ-101 | TASK-001 | segredo em bcrypt; chave do JWT em variável de ambiente |
+| REQ-101 | TASK-002 | segredo em bcrypt; chave do JWT em variável de ambiente |
