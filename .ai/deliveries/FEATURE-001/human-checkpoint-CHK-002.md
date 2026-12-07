@@ -29,9 +29,20 @@ Aprovar a estratégia técnica da HF-00: Spring Security stateless com JWT assin
 
 ## Decisão registrada
 
-- Resultado: pending
-- Data: —
-- Quem decidiu: —
+- Resultado: approved
+- Data: 2026-12-07T12:09:59Z
+- Quem decidiu: user (xguerreiro)
+- Opção escolhida: A — aprovar como está
+
+## Citação literal
+
+```text
+aprovar
+```
+
+## Âncora externa
+
+- Referência: https://github.com/xguerreiro/votacao/pull/2 — PR do planejamento; aprovador deve registrar review "Approve" para âncora verificável por terceiro.
 
 ## Limites desta evidência
 

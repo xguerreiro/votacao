@@ -1,18 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T12:08:25Z",
+  "updated_at": "2026-12-07T12:09:59Z",
   "updated_by": "user",
   "id": "FEATURE-001",
   "title": "HF-00 — Identidade e autorização (fundação)",
-  "status": "WAITING_HUMAN_CHECKPOINT",
+  "status": "TASKING",
   "level": 5,
   "risk": "critical",
-  "current_stage": "waiting_human_checkpoint",
+  "current_stage": "tasking",
   "transitions": [
     {"from": "NEW", "to": "DISCOVERY", "at": "2026-12-07T11:45:47Z"},
     {"from": "DISCOVERY", "to": "CLASSIFIED", "at": "2026-12-07T11:45:48Z"},
     {"from": "CLASSIFIED", "to": "PLANNING", "at": "2026-12-07T11:45:49Z"},
-    {"from": "PLANNING", "to": "WAITING_HUMAN_CHECKPOINT", "at": "2026-12-07T11:59:12Z"}
+    {"from": "PLANNING", "to": "WAITING_HUMAN_CHECKPOINT", "at": "2026-12-07T11:59:12Z"},
+    {"from": "WAITING_HUMAN_CHECKPOINT", "to": "TASKING", "at": "2026-12-07T12:09:59Z"}
   ],
   "usage_log": [],
   "assumptions": [
@@ -49,10 +50,10 @@
       "title": "Gate 2 — decisão técnica da auth (HF-00)",
       "gate": "2",
       "obrigatorio": true,
-      "status": "pending",
-      "decision": null,
-      "decision_quote": null,
-      "decision_ref": null
+      "status": "approved",
+      "decision": "A — aprovar como está",
+      "decision_quote": "aprovar",
+      "decision_ref": "https://github.com/xguerreiro/votacao/pull/2"
     }
   },
   "artifacts": {
@@ -93,5 +94,5 @@
   },
   "decisions": [],
   "final_status": null,
-  "next_action": "Aguardar aprovação humana do Gate 2 (CHK-002). Aprovado e ancorado, a entrega sai da sala de espera para TASKING: fatiamento das TASK-001..004 e captura do baseline antes da primeira task."
+  "next_action": "Fatiar as tasks (TASK-001..004) com arquivos permitidos em lista fechada e requirements apontando os REQ, criar os task cards, e capturar o verification_baseline (mvn test) antes da primeira task."
 }
